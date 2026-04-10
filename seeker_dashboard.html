@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerFlow | Seeker Dashboard</title>
+    
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Fixed Material Symbols URL so icons load properly instead of showing as text -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',   // Blue 600
+                        secondary: '#0f172a', // Deep Navy
+                        accent: '#38bdf8',    // Light Cyan
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .nav-item.active {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: #38bdf8;
+            border-right: 4px solid #2563eb;
+        }
+        .nav-item {
+            border-right: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        /* Hide scrollbar for smooth content areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-white min-h-screen text-secondary flex">
+    
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-64 bg-secondary text-white py-6 flex flex-col hidden lg:flex z-50 shadow-2xl">
+        <div class="flex items-center gap-2 text-primary px-6 mb-12">
+            <span class="material-symbols-outlined text-3xl font-extrabold shrink-0">work_history</span>
+            <span class="text-2xl font-800 tracking-tighter text-white">CareerFlow</span>
+        </div>
+
+        <nav class="space-y-2 flex-grow flex flex-col">
+            <button class="nav-item active flex items-center gap-4 text-white font-bold px-6 py-4 hover:bg-white/5 w-full text-left" onclick="switchTab('dashboard')">
+                <span class="material-symbols-outlined shrink-0">dashboard</span> Dashboard
+            </button>
+            <button class="nav-item flex items-center gap-4 text-white/60 font-semibold px-6 py-4 hover:bg-white/5 hover:text-white w-full text-left" onclick="switchTab('browse')">
+                <span class="material-symbols-outlined shrink-0">search</span> Browse Jobs
+            </button>
+            <button class="nav-item flex items-center gap-4 text-white/60 font-semibold px-6 py-4 hover:bg-white/5 hover:text-white w-full text-left" onclick="switchTab('applications')">
+                <span class="material-symbols-outlined shrink-0">description</span> Applications
+            </button>
+            <button class="nav-item flex items-center gap-4 text-white/60 font-semibold px-6 py-4 hover:bg-white/5 hover:text-white w-full text-left" onclick="switchTab('settings')">
+                <span class="material-symbols-outlined shrink-0">settings</span> Settings
+            </button>
+            <a href="resources.html" class="nav-item flex items-center gap-4 text-white/60 font-semibold px-6 py-4 hover:bg-white/5 hover:text-white w-full text-left">
+                <span class="material-symbols-outlined shrink-0">library_books</span> Resources
+            </a>
+        </nav>
+
+        <div class="px-6 mt-auto">
+            <a href="login_page.html" class="flex items-center gap-4 text-red-400 font-semibold py-4 hover:text-red-300 transition-colors w-full">
+                <span class="material-symbols-outlined shrink-0">logout</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden fixed top-0 w-full bg-white/90 backdrop-blur-md z-40 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+        <div class="flex items-center gap-2 text-primary">
+            <span class="material-symbols-outlined text-2xl font-extrabold">work_history</span>
+            <span class="text-xl font-800 tracking-tighter text-secondary">CareerFlow</span>
+        </div>
+        <button class="text-secondary"><span class="material-symbols-outlined">menu</span></button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="lg:ml-64 p-6 lg:p-10 w-full mt-16 lg:mt-0 max-w-6xl mx-auto h-screen overflow-y-auto no-scrollbar">
+        
+        <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
+            <div>
+                <h1 class="text-3xl lg:text-4xl font-800 tracking-tight text-secondary">Welcome back, Seeker!</h1>
+                <p class="text-secondary/60 font-medium mt-1">Here's what's happening with your job search today.</p>
+            </div>
+            <div class="flex items-center gap-4 self-end sm:self-auto">
+                <button class="w-10 h-10 glass rounded-full text-secondary flex items-center justify-center hover:bg-primary/5 transition-colors relative shadow-sm">
+                    <span class="material-symbols-outlined text-xl">notifications</span>
+                    <span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+                </button>
+                <div class="w-10 h-10 rounded-full bg-blue-100 border-2 border-white shadow-sm text-primary flex items-center justify-center font-bold">
+                    JS
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEW: DASHBOARD -->
+        <div id="view-dashboard" class="space-y-10 animate-fade-in">
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start">
+                        <div class="text-secondary/50 text-xs font-bold uppercase tracking-widest mb-1">Applications</div>
+                        <span class="material-symbols-outlined text-primary/40 text-xl">description</span>
+                    </div>
+                    <div class="text-4xl font-900 text-secondary my-2" id="appCount">24</div>
+                    <div class="text-green-600 text-xs font-bold flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">trending_up</span> <span id="appWeekly">+3 this week</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start">
+                        <div class="text-secondary/50 text-xs font-bold uppercase tracking-widest mb-1">Interviews</div>
+                        <span class="material-symbols-outlined text-primary/40 text-xl">groups</span>
+                    </div>
+                    <div class="text-4xl font-900 text-secondary my-2">06</div>
+                    <div class="text-primary text-xs font-bold flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">event</span> Next: Tomorrow at 10 AM
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start">
+                        <div class="text-secondary/50 text-xs font-bold uppercase tracking-widest mb-1">Profile Views</div>
+                        <span class="material-symbols-outlined text-primary/40 text-xl">visibility</span>
+                    </div>
+                    <div class="text-4xl font-900 text-secondary my-2">152</div>
+                    <div class="text-secondary/40 text-xs font-bold flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">history</span> Last 30 days
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured/Matched Jobs -->
+            <section>
+                <div class="flex justify-between items-end mb-6">
+                    <h2 class="text-2xl font-800 text-secondary">Recommended Matches</h2>
+                    <button class="text-sm font-bold text-primary hover:text-blue-700" onclick="switchTab('browse')">View all</button>
+                </div>
+                <div class="grid gap-4" id="recommendedJobs">
+                    <!-- Jobs rendered via JS -->
+                </div>
+            </section>
+
+            <!-- Recent Activity Timeline (NEW) -->
+            <section class="mt-10">
+                <h2 class="text-2xl font-800 text-secondary mb-6">Recent Activity</h2>
+                <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm relative">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[38px] top-10 bottom-10 w-0.5 bg-slate-100 z-0"></div>
+                    <div class="space-y-6 relative z-10" id="recentActivityList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW: BROWSE JOBS (Hidden initially) -->
+        <div id="view-browse" class="space-y-6 hidden animate-fade-in">
+            <div class="bg-white border border-slate-200 rounded-[1.5rem] p-4 flex items-center gap-3 shadow-sm">
+                <span class="material-symbols-outlined text-secondary/40 pl-2">search</span>
+                <input type="text" placeholder="Search for job titles, skills, or companies..." class="w-full border-none outline-none focus:ring-0 text-secondary font-medium bg-transparent">
+                <button class="bg-primary text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors">Search</button>
+            </div>
+
+            <div class="flex items-center justify-between text-sm text-secondary/60 font-medium">
+                <span>Showing <strong class="text-secondary">48</strong> open roles</span>
+                <div class="flex items-center gap-2 cursor-pointer hover:text-secondary">
+                    <span class="material-symbols-outlined text-[18px]">sort</span> Sort by: Newest
+                </div>
+            </div>
+
+            <div class="grid gap-4" id="allJobsContainer">
+                <!-- All jobs rendered via JS -->
+            </div>
+        </div>
+
+        <!-- VIEW: APPLICATIONS (Hidden initially) -->
+        <div id="view-applications" class="space-y-6 hidden animate-fade-in">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-4">
+                <h2 class="text-2xl font-800 text-secondary">My Applications</h2>
+                <div class="flex gap-2 p-1 bg-white border border-slate-200 rounded-xl shadow-sm">
+                    <button class="px-4 py-1.5 rounded-lg text-sm font-bold bg-primary text-white" onclick="filterApps('all', this)">All</button>
+                    <button class="px-4 py-1.5 rounded-lg text-sm font-bold text-secondary/60 hover:bg-slate-50 transition-colors" onclick="filterApps('interview', this)">Interviews</button>
+                    <button class="px-4 py-1.5 rounded-lg text-sm font-bold text-secondary/60 hover:bg-slate-50 transition-colors" onclick="filterApps('review', this)">In Review</button>
+                </div>
+            </div>
+            
+            <div class="grid gap-5" id="applicationList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- VIEW: SETTINGS (Hidden initially) -->
+        <div id="view-settings" class="space-y-6 hidden animate-fade-in">
+            <h2 class="text-2xl font-800 text-secondary mb-2">Settings</h2>
+            <div class="bg-white rounded-[1.5rem] border border-slate-200 p-8 shadow-sm">
+                <p class="text-secondary/60 font-medium">Profile settings and configuration will go here.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Mock Data for Jobs
+        const jobsDatabase = [
+            {
+                id: 1,
+                title: "Senior Product Designer",
+                company: "Zenith Tech",
+                location: "Mountain View, CA",
+                salary: "$150k - $200k",
+                type: "Full-time",
+                icon: "palette",
+                color: "bg-purple-100 text-purple-600",
+                recommended: true,
+                applied: false
+            },
+            {
+                id: 2,
+                title: "Frontend Engineer (React)",
+                company: "Nexus Dynamics",
+                location: "Remote",
+                salary: "$130k - $180k",
+                type: "Full-time",
+                icon: "code",
+                color: "bg-blue-100 text-blue-600",
+                recommended: true,
+                applied: true,
+                status: 'interview',
+                appliedDate: 'Oct 24, 2026',
+                lastUpdate: '2 hours ago',
+                nextStep: 'Technical Interview on Oct 30'
+            },
+            {
+                id: 3,
+                title: "Backend Developer (Node.js)",
+                company: "CloudScale",
+                location: "New York, NY",
+                salary: "$140k - $190k",
+                type: "Hybrid",
+                icon: "database",
+                color: "bg-green-100 text-green-600",
+                recommended: false,
+                applied: true,
+                status: 'review',
+                appliedDate: 'Oct 20, 2026',
+                lastUpdate: '1 day ago',
+                nextStep: 'Application under review by Hiring Manager'
+            },
+            {
+                id: 4,
+                title: "Growth Marketing Manager",
+                company: "Vertex Systems",
+                location: "Remote",
+                salary: "$110k - $150k",
+                type: "Full-time",
+                icon: "trending_up",
+                color: "bg-orange-100 text-orange-600",
+                recommended: true,
+                applied: true,
+                status: 'offer',
+                appliedDate: 'Oct 10, 2026',
+                lastUpdate: 'Just now',
+                nextStep: 'Offer extended - Action required'
+            }
+        ];
+
+        // Current user stats
+        let stats = {
+            applications: 24,
+            weekly: 3
+        };
+
+        let currentAppFilter = 'all';
+
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Update Navigation UI
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active', 'text-white', 'font-bold');
+                el.classList.add('text-white/60', 'font-semibold');
+                if (el.innerText.toLowerCase().includes(tabId)) {
+                    el.classList.add('active', 'text-white', 'font-bold');
+                    el.classList.remove('text-white/60', 'font-semibold');
+                }
+            });
+
+            // Update Views
+            ['dashboard', 'browse', 'applications', 'settings'].forEach(id => {
+                document.getElementById(`view-${id}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            // Re-render if switching to apps
+            if(tabId === 'applications') renderApplications();
+        }
+
+        // --- Job Rendering Logic ---
+        function renderJobCard(job) {
+            const btnState = job.applied 
+                ? `<button class="bg-slate-100 text-secondary/40 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 cursor-not-allowed border border-slate-200" disabled>
+                     <span class="material-symbols-outlined text-[16px]">check</span> Applied
+                   </button>`
+                : `<button class="bg-primary hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-primary/20 hover:-translate-y-0.5" onclick="applyToJob(${job.id}, this)">
+                     Apply Now
+                   </button>`;
+
+            return `
+            <div class="bg-white p-5 lg:p-6 rounded-[1.5rem] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between hover:border-primary/40 hover:shadow-md transition-all group gap-4">
+                <div class="flex items-center gap-4 lg:gap-5">
+                    <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl ${job.color} flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined">${job.icon}</span>
+                    </div>
+                    <div>
+                        <h3 class="font-800 text-lg text-secondary group-hover:text-primary transition-colors">${job.title}</h3>
+                        <div class="flex flex-wrap items-center gap-2 mt-1 text-sm text-secondary/60 font-medium">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">business</span> ${job.company}</span>
+                            <span class="w-1 h-1 rounded-full bg-slate-300 hidden sm:block"></span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> ${job.location}</span>
+                            <span class="w-1 h-1 rounded-full bg-slate-300 hidden sm:block"></span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> ${job.type}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto mt-2 sm:mt-0 border-t border-slate-100 sm:border-none pt-4 sm:pt-0">
+                    <span class="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-secondary text-sm font-bold block whitespace-nowrap">${job.salary}</span>
+                    <div class="btn-container">
+                        ${btnState}
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function initJobs() {
+            const recommendedContainer = document.getElementById('recommendedJobs');
+            const allContainer = document.getElementById('allJobsContainer');
+            
+            recommendedContainer.innerHTML = '';
+            allContainer.innerHTML = '';
+
+            jobsDatabase.forEach(job => {
+                if (job.recommended && !job.applied) {
+                    recommendedContainer.innerHTML += renderJobCard(job);
+                }
+                allContainer.innerHTML += renderJobCard(job);
+            });
+        }
+
+        function renderApplications() {
+            const container = document.getElementById('applicationList');
+            container.innerHTML = '';
+            
+            let appliedJobs = jobsDatabase.filter(j => j.applied);
+            
+            // Apply filtering
+            if (currentAppFilter !== 'all') {
+                appliedJobs = appliedJobs.filter(j => j.status === currentAppFilter);
+            }
+            
+            if(appliedJobs.length === 0) {
+                container.innerHTML = `<div class="bg-white p-12 text-center rounded-[1.5rem] border border-slate-200 text-secondary/50 font-bold shadow-sm">No applications found for this filter.</div>`;
+                return;
+            }
+
+            appliedJobs.forEach(job => {
+                // Configure styling based on application status
+                let statusConfig = {
+                    'review': { color: 'bg-blue-50 text-blue-600 border-blue-200', icon: 'visibility', text: 'In Review', progress: 'w-1/3 bg-blue-500' },
+                    'interview': { color: 'bg-purple-50 text-purple-600 border-purple-200', icon: 'groups', text: 'Interviewing', progress: 'w-2/3 bg-purple-500' },
+                    'offer': { color: 'bg-green-50 text-green-600 border-green-200', icon: 'workspace_premium', text: 'Offer Received', progress: 'w-full bg-green-500' },
+                    'rejected': { color: 'bg-red-50 text-red-600 border-red-200', icon: 'cancel', text: 'Not Selected', progress: 'w-full bg-red-500' }
+                }[job.status] || { color: 'bg-slate-50 text-slate-600 border-slate-200', icon: 'draft', text: 'Applied', progress: 'w-1/4 bg-slate-400' };
+
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                        <!-- Progress Bar Top -->
+                        <div class="absolute top-0 left-0 w-full h-1 bg-slate-100">
+                            <div class="h-full ${statusConfig.progress} transition-all duration-1000"></div>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mt-2">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl ${job.color} flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined">${job.icon}</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-800 text-lg text-secondary">${job.title}</h3>
+                                    <div class="flex items-center gap-2 mt-1 text-sm text-secondary/60 font-medium">
+                                        <span class="material-symbols-outlined text-[16px]">business</span> ${job.company}
+                                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                        <span>Applied: ${job.appliedDate}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col md:items-end gap-2">
+                                <span class="px-3 py-1.5 rounded-lg ${statusConfig.color} border text-xs font-bold inline-flex items-center gap-1.5 w-fit">
+                                    <span class="material-symbols-outlined text-[14px]">${statusConfig.icon}</span> ${statusConfig.text}
+                                </span>
+                                <span class="text-xs font-bold text-secondary/40">Updated: ${job.lastUpdate}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Next Steps Area -->
+                        <div class="mt-6 p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-secondary/40 block mb-1">Next Step</span>
+                                <span class="text-sm font-bold text-secondary flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px] text-primary">arrow_forward</span>
+                                    ${job.nextStep}
+                                </span>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button class="px-4 py-2 bg-white border border-slate-200 text-secondary text-sm font-bold rounded-xl hover:bg-slate-50 transition-colors shadow-sm">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Also update the dashboard timeline
+            renderActivityTimeline();
+        }
+
+        function filterApps(status, btnElement) {
+            currentAppFilter = status;
+            
+            // Update button styles
+            const buttons = btnElement.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.className = 'px-4 py-1.5 rounded-lg text-sm font-bold text-secondary/60 hover:bg-slate-50 transition-colors';
+            });
+            btnElement.className = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-primary text-white shadow-sm';
+            
+            renderApplications();
+        }
+
+        function renderActivityTimeline() {
+            const container = document.getElementById('recentActivityList');
+            if (!container) return;
+            
+            const activities = [
+                { icon: 'workspace_premium', color: 'text-green-600 bg-green-100', text: '<strong>Vertex Systems</strong> extended an offer for Growth Marketing Manager.', time: 'Just now' },
+                { icon: 'groups', color: 'text-purple-600 bg-purple-100', text: 'Technical interview scheduled with <strong>Nexus Dynamics</strong>.', time: '2 hours ago' },
+                { icon: 'description', color: 'text-blue-600 bg-blue-100', text: 'Application for Backend Developer at <strong>CloudScale</strong> moved to review.', time: '1 day ago' },
+            ];
+
+            container.innerHTML = activities.map(act => `
+                <div class="flex gap-4 items-start relative bg-white">
+                    <div class="w-8 h-8 rounded-full ${act.color} flex items-center justify-center shrink-0 z-10 border-4 border-white shadow-sm">
+                        <span class="material-symbols-outlined text-[16px]">${act.icon}</span>
+                    </div>
+                    <div class="pt-1">
+                        <p class="text-sm text-secondary font-medium leading-relaxed">${act.text}</p>
+                        <span class="text-xs font-bold text-secondary/40 mt-1 block">${act.time}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- Interaction Logic ---
+        function applyToJob(jobId, btnElement) {
+            const job = jobsDatabase.find(j => j.id === jobId);
+            
+            // Visual Loading State
+            btnElement.innerHTML = `<span class="material-symbols-outlined animate-spin text-[18px]">refresh</span> Applying...`;
+            btnElement.classList.add('opacity-80', 'cursor-not-allowed');
+            btnElement.disabled = true;
+
+            setTimeout(() => {
+                // Update Data with detailed tracking info
+                job.applied = true;
+                job.status = 'review';
+                job.appliedDate = 'Just now';
+                job.lastUpdate = 'Just now';
+                job.nextStep = 'Application submitted and pending review';
+                
+                stats.applications++;
+                stats.weekly++;
+
+                // Update Stats UI
+                document.getElementById('appCount').innerText = stats.applications;
+                document.getElementById('appWeekly').innerText = `+${stats.weekly} this week`;
+
+                // Update Button UI to Success
+                const container = btnElement.parentElement;
+                container.innerHTML = `
+                   <button class="bg-green-50 text-green-600 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 border border-green-200 transition-all">
+                     <span class="material-symbols-outlined text-[18px]">check_circle</span> Success!
+                   </button>
+                `;
+
+                // After 1.5 seconds, settle to disabled "Applied" state
+                setTimeout(() => {
+                    initJobs(); // Re-render to clear recommended list and update all
+                }, 1500);
+
+            }, 1000); // Simulate API latency
+        }
+
+        // Initialize on load
+        initJobs();
+
+    </script>
+</body>
+</html>

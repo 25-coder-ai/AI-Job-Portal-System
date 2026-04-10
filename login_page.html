@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CareerFlow - Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb", /* Changed to Blue */
+                        "background-light": "#f8fafc", /* Adjusted to cool gray for blue theme */
+                        "background-dark": "#0f172a", /* Adjusted to navy for blue theme */
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Public Sans", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display">
+    <!-- Top Navigation -->
+    <header
+        class="w-full px-6 lg:px-20 py-4 flex items-center justify-between bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+        <a href="index.html" class="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity">
+            <span class="material-symbols-outlined text-3xl font-bold">JobMatrix</span>
+            <h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold tracking-tight">CareerFlow</h2>
+        </a>
+        <div class="flex items-center gap-4">
+            <button
+                class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors">Help
+                Center</button>
+            <button id="headerSignUpBtn"
+                class="px-4 py-2 rounded-lg border border-primary text-primary text-sm font-medium hover:bg-primary/5 transition-colors">Sign
+                Up</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
+        <!-- Abstract Background Elements -->
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-3xl"></div>
+
+        <!-- Login Card -->
+        <div
+            class="w-full max-w-[460px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl shadow-primary/5 border border-slate-200 dark:border-slate-800 p-8 z-10 transition-all duration-300">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-2" id="greetingTitle">Welcome Back
+                </h1>
+                <p class="text-slate-500 dark:text-slate-400" id="greetingSub">Please enter your details to sign in</p>
+            </div>
+
+            <!-- Role Selection Toggle -->
+            <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl mb-8">
+                <label class="flex-1">
+                    <input checked="" class="peer hidden" name="role" type="radio" value="seeker" />
+                    <div
+                        class="cursor-pointer text-center py-2.5 rounded-lg text-sm font-semibold transition-all peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:text-primary peer-checked:shadow-sm text-slate-500 dark:text-slate-400">
+                        Job Seeker
+                    </div>
+                </label>
+                <label class="flex-1">
+                    <input class="peer hidden" name="role" type="radio" value="provider" />
+                    <div
+                        class="cursor-pointer text-center py-2.5 rounded-lg text-sm font-semibold transition-all peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:text-primary peer-checked:shadow-sm text-slate-500 dark:text-slate-400">
+                        Job Provider
+                    </div>
+                </label>
+            </div>
+
+            <!-- Form -->
+            <form action="#" class="space-y-6" id="loginForm">
+                <!-- Name Field (Only for Sign Up) -->
+                <div class="space-y-2 hidden" id="nameField">
+                    <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Full Name</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">person</span>
+                        <input
+                            class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
+                            id="nameInput" placeholder="John Doe" type="text" />
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1" id="emailLabel">Email
+                        Address</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">mail</span>
+                        <input
+                            class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
+                            id="emailInput" placeholder="name@company.com" type="email" required />
+                    </div>
+                </div>
+
+                <!-- Extra Provider Field (Hidden by default) -->
+                <div class="space-y-2 hidden transition-all duration-300" id="providerExtraField">
+                    <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Company Access
+                        Code</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">domain</span>
+                        <input
+                            class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
+                            id="companyCodeInput" placeholder="e.g. CF-1092" type="text" />
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center px-1">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
+                        <a class="text-xs font-semibold text-primary hover:underline" href="#"
+                            id="forgotPasswordLink">Forgot Password?</a>
+                    </div>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">lock</span>
+                        <input
+                            class="w-full pl-12 pr-12 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
+                            id="passwordInput" placeholder="••••••••" type="password" required />
+                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                            type="button" id="togglePasswordBtn">
+                            <span class="material-symbols-outlined text-xl" id="togglePasswordIcon">visibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 px-1" id="rememberMeContainer">
+                    <input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" id="remember"
+                        type="checkbox" />
+                    <label class="text-sm text-slate-600 dark:text-slate-400" for="remember">Keep me logged in</label>
+                </div>
+
+                <button
+                    class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all transform active:scale-[0.98]"
+                    id="submitBtn" type="submit">
+                    Sign In as Seeker
+                </button>
+            </form>
+
+            <!-- Social Login -->
+            <div class="mt-8" id="socialLoginContainer">
+                <div class="relative flex items-center justify-center mb-6">
+                    <div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+                    <span
+                        class="absolute bg-white dark:bg-slate-900 px-4 text-xs font-medium text-slate-400 uppercase tracking-widest">Or
+                        continue with</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <button
+                        class="flex items-center justify-center gap-2 py-3 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                        <img alt="Google" class="w-5 h-5"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiQZ8tXtnn0Lfil1xYTrcJgt-6jeFcz7kLVVWKCkIjKQifUEJ_6VksvpBEWFamfi42aOYaAYw365wHjjoKsgDi1bJG2zZgFLKtRYm2lDL58q-pZ4nitFTtp5DsnyEuxAF0_CNtx5unQX34SYnFYxZFOW4PKHHpuj2UJtp0DCaELkJFA3rCmTpWIZW2aNHhXXdqiBNoyC08HEfdzxrtZODwkZN_5c30aiJCgEGBYBsyU2ZRAiXw58sWLlYaKOkNrwunzv9QrVeR8MI" />
+                        <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Google</span>
+                    </button>
+                    <button
+                        class="flex items-center justify-center gap-2 py-3 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                        <span
+                            class="material-symbols-outlined text-xl text-slate-700 dark:text-slate-200">business_center</span>
+                        <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">LinkedIn</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="mt-8 text-center text-sm text-slate-500 dark:text-slate-400" id="modeToggleContainer">
+                <span id="modeText">Don't have an account?</span>
+                <a class="text-primary font-bold hover:underline cursor-pointer" id="toggleModeBtn">Create an
+                    account</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-6 px-10 text-center text-slate-400 dark:text-slate-500 text-xs">
+        <div class="flex justify-center gap-6 mb-4">
+            <a class="hover:text-primary" href="#">Privacy Policy</a>
+            <a class="hover:text-primary" href="#">Terms of Service</a>
+            <a class="hover:text-primary" href="#">Cookie Settings</a>
+        </div>
+        <p>© 2024 CareerFlow Inc. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // ✅ STATE
+            let isLoginMode = true;
+
+            // ✅ ELEMENTS
+            const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+            const passwordInput = document.getElementById('passwordInput');
+            const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+            const roleInputs = document.querySelectorAll('input[name="role"]');
+            const providerExtraField = document.getElementById('providerExtraField');
+            const greetingTitle = document.getElementById('greetingTitle');
+            const greetingSub = document.getElementById('greetingSub');
+            const emailLabel = document.getElementById('emailLabel');
+            const submitBtn = document.getElementById('submitBtn');
+            const modeText = document.getElementById('modeText');
+            const nameField = document.getElementById('nameField');
+            const nameInput = document.getElementById('nameInput');
+            const loginForm = document.getElementById('loginForm');
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            const rememberMeContainer = document.getElementById('rememberMeContainer');
+            const headerSignUpBtn = document.getElementById('headerSignUpBtn');
+            const toggleBtn = document.getElementById("toggleModeBtn");
+
+            // ✅ FUNCTION: Update button text
+            function updateSubmitButtonText() {
+                const role = document.querySelector('input[name="role"]:checked').value;
+                const prefix = isLoginMode ? "Sign In" : "Sign Up";
+                submitBtn.textContent = `${prefix} as ${role.charAt(0).toUpperCase() + role.slice(1)}`;
+            }
+
+            // ✅ FUNCTION: Toggle mode
+            function toggleMode() {
+                isLoginMode = !isLoginMode;
+
+                if (isLoginMode) {
+                    nameField.classList.add('hidden');
+                    nameInput.required = false;
+                    greetingTitle.textContent = 'Welcome Back';
+                    greetingSub.textContent = 'Please enter your details to sign in';
+                    modeText.textContent = "Don't have an account?";
+                    toggleBtn.textContent = 'Create an account';
+                    forgotPasswordLink.classList.remove('hidden');
+                    rememberMeContainer.classList.remove('hidden');
+                } else {
+                    nameField.classList.remove('hidden');
+                    nameInput.required = true;
+                    greetingTitle.textContent = 'Create Account';
+                    greetingSub.textContent = 'Join CareerFlow to start your journey';
+                    modeText.textContent = 'Already have an account?';
+                    toggleBtn.textContent = 'Sign In';
+                    forgotPasswordLink.classList.add('hidden');
+                    rememberMeContainer.classList.add('hidden');
+                }
+
+                updateSubmitButtonText();
+            }
+
+            // ✅ CHECK URL (?mode=signup)
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("mode") === "signup") {
+                isLoginMode = true; // set opposite so toggle flips correctly
+                toggleMode(); // switch to signup
+            }
+
+            // ✅ EVENTS
+
+            toggleBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                toggleMode();
+            });
+
+            headerSignUpBtn.addEventListener("click", () => {
+                if (isLoginMode) toggleMode();
+            });
+
+            togglePasswordBtn.addEventListener('click', () => {
+                const type = passwordInput.type === 'password' ? 'text' : 'password';
+                passwordInput.type = type;
+                togglePasswordIcon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+            });
+
+            roleInputs.forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const role = e.target.value;
+
+                    if (role === 'provider') {
+                        providerExtraField.classList.remove('hidden');
+                        if (isLoginMode) {
+                            greetingTitle.textContent = 'Welcome, Employer';
+                            greetingSub.textContent = 'Log in to manage your company profile';
+                            emailLabel.textContent = 'Work Email Address';
+                        }
+                    } else {
+                        providerExtraField.classList.add('hidden');
+                        if (isLoginMode) {
+                            greetingTitle.textContent = 'Welcome Back';
+                            greetingSub.textContent = 'Please enter your details to sign in';
+                            emailLabel.textContent = 'Email Address';
+                        }
+                    }
+
+                    updateSubmitButtonText();
+                });
+            });
+
+            // ✅ FORM SUBMIT
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = document.getElementById('emailInput').value.toLowerCase();
+                const password = passwordInput.value;
+                const role = document.querySelector('input[name="role"]:checked').value;
+                const name = nameInput.value;
+
+                const endpoint = isLoginMode ? "/login" : "/register";
+                const payload = isLoginMode
+                    ? { email, password, role }
+                    : { name, email, password, role };
+
+                try {
+                    const response = await fetch(`http://localhost:5000${endpoint}`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        alert(result.message);
+
+                        if (isLoginMode) {
+                            localStorage.setItem('user', JSON.stringify(result.user));
+                            window.location.href = role === "seeker"
+                                ? "job_seeker_first_page.html"
+                                : "provider_home.html";
+                        } else {
+                            toggleMode(); // go to login after signup
+                        }
+                    } else {
+                        alert(result.message || "Something went wrong");
+                    }
+
+                } catch (err) {
+                    console.error(err);
+                    alert("Server error");
+                }
+            });
+
+            // ✅ INITIAL TEXT FIX
+            updateSubmitButtonText();
+
+        });
+    </script>
+</body>
+
+</html>

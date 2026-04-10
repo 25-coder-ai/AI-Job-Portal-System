@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Companies — CareerFlow</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#0f172a',
+                        accent: '#38bdf8',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body class="selection:bg-primary selection:text-white min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="sticky top-0 w-full z-50 px-6 py-4 bg-[#f8fafc]/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-2xl font-extrabold">JobMatrix</span>
+                <span class="text-xl font-800 tracking-tighter text-secondary">CareerFlow</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-secondary/70">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="companies.html" class="text-primary transition-colors">Companies</a>
+                <a href="resources.html" class="hover:text-primary transition-colors">Resources</a>
+                <a href="posting.html" class="hover:text-primary transition-colors">Find Jobs</a>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <a href="login_page.html"
+                    class="text-sm font-bold text-secondary hover:text-primary transition-colors hidden sm:block">Login</a>
+                <a href="login_page.html"
+                    class="bg-primary text-white px-5 py-2 rounded-xl font-bold shadow-lg shadow-primary/30 hover:bg-blue-700 transition-all hover:-translate-y-0.5">Sign
+                    Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 w-full flex-grow mt-8">
+        <div class="text-center md:text-left mb-12">
+            <h1 class="text-4xl md:text-5xl font-800 tracking-tight text-secondary mb-4">Top Companies</h1>
+            <p class="text-lg text-secondary/60 max-w-2xl">Discover and connect with industry-leading organizations
+                actively hiring on CareerFlow.</p>
+        </div>
+
+        <!-- 12 Companies Grid (Practical CSS Logos) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+            <!-- Company 1 (Inspired by Intel) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="relative flex items-center justify-center w-[4.5rem] h-[3.5rem]">
+                        <div class="absolute inset-0 border-[3px] border-[#0071c5]"
+                            style="border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform: rotate(-10deg);"></div>
+                        <span
+                            class="text-[#0071c5] font-black text-[1.1rem] tracking-tighter translate-y-[-1px]">mukesh</span>
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Mukesh Ind.</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Semiconductors</span>
+            </div>
+
+            <!-- Company 2 (Inspired by Samsung) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="relative flex items-center justify-center w-[6.5rem] h-[2.5rem]">
+                        <div class="absolute inset-0 bg-[#034ea2] rounded-[100%] -rotate-[10deg]"></div>
+                        <span
+                            class="relative z-10 font-black text-white text-[1.1rem] tracking-[0.15em] ml-1">NEXUS</span>
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Nexus Dynamics</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Electronics</span>
+            </div>
+
+            <!-- Company 3 (Inspired by Lenovo) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="bg-[#e2231a] text-white font-black italic px-2 py-1.5 text-lg tracking-wide rounded-sm">
+                        Quantum
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Quantum Logic</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Hardware</span>
+            </div>
+
+            <!-- Company 4 (Inspired by Google) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="font-bold text-xl tracking-tighter">
+                        <span class="text-[#4285F4]">I</span><span class="text-[#EA4335]">n</span><span
+                            class="text-[#FBBC05]">n</span><span class="text-[#4285F4]">o</span><span
+                            class="text-[#34A853]">v</span><span class="text-[#EA4335]">a</span>
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Innovatech</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Internet Services</span>
+            </div>
+
+            <!-- Company 5 (Inspired by IBM) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <span class="font-black text-3xl tracking-tighter text-transparent bg-clip-text"
+                        style="background-image: repeating-linear-gradient(to bottom, #0530ad, #0530ad 4px, transparent 4px, transparent 6px); color: transparent;">DATA</span>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">DataFlow</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">IT Infrastructure</span>
+            </div>
+
+            <!-- Company 6 (Inspired by Amazon) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="relative flex flex-col items-center justify-center pt-2">
+                        <span class="font-black text-[1.4rem] text-black tracking-tight leading-none">vertex</span>
+                        <svg viewBox="0 0 100 30" class="w-14 h-auto absolute -bottom-2 text-[#ff9900]" fill="none"
+                            stroke="currentColor" stroke-width="7" stroke-linecap="round">
+                            <path d="M10,5 Q50,25 90,5" />
+                        </svg>
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Vertex Systems</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">E-commerce</span>
+            </div>
+
+            <!-- Company 7 (Inspired by AMD) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center gap-1 mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <span class="font-black text-2xl text-black tracking-tighter">APEX</span>
+                    <div class="w-5 h-5 bg-[#ed1c24] flex items-center justify-center">
+                        <div
+                            class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-b-[8px] border-b-white rotate-45 translate-x-[-2px] translate-y-[-2px]">
+                        </div>
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Apex Hardware</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Components</span>
+            </div>
+
+            <!-- Company 8 (Inspired by HP) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-11 h-11 bg-[#0096d6] rounded-full flex items-center justify-center">
+                        <span class="text-white font-black italic text-xl tracking-tighter">cs</span>
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">CloudScale</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Computers</span>
+            </div>
+
+            <!-- Company 9 (Inspired by Cisco) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex flex-col items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-end gap-[3px] h-5 mb-1 text-[#049fd9]">
+                        <div class="w-[3px] h-2 bg-current"></div>
+                        <div class="w-[3px] h-4 bg-current"></div>
+                        <div class="w-[3px] h-5 bg-current"></div>
+                        <div class="w-[3px] h-3 bg-current"></div>
+                        <div class="w-[3px] h-5 bg-current"></div>
+                        <div class="w-[3px] h-4 bg-current"></div>
+                        <div class="w-[3px] h-2 bg-current"></div>
+                    </div>
+                    <span class="font-black text-[10px] text-[#049fd9] tracking-[0.2em] uppercase">Cyber</span>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">CyberNet</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Networking</span>
+            </div>
+
+            <!-- Company 10 (Inspired by Nvidia) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center gap-2 mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-7 h-7 bg-[#76b900] grid grid-cols-2 grid-rows-2 gap-[1px] p-[1px]">
+                        <div class="bg-white rounded-br-full"></div>
+                        <div class="bg-transparent"></div>
+                        <div class="bg-white rounded-tr-full"></div>
+                        <div class="bg-white rounded-tl-full"></div>
+                    </div>
+                    <span class="font-black text-lg text-slate-900 tracking-tighter">OMNI</span>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">OmniCorp</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Graphics</span>
+            </div>
+
+            <!-- Company 11 (Inspired by Apple Minimalist) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center justify-center flex-col relative w-10 h-10">
+                        <!-- Abstract Leaf -->
+                        <div class="absolute top-[-5px] left-[18px] w-3 h-3 bg-black"
+                            style="border-radius: 0 100% 0 100%;"></div>
+                        <!-- Abstract Bitten Body -->
+                        <div class="w-9 h-9 bg-black rounded-full"
+                            style="-webkit-mask-image: radial-gradient(circle at 100% 40%, transparent 5px, black 6px); mask-image: radial-gradient(circle at 100% 40%, transparent 5px, black 6px);">
+                        </div>
+                    </div>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Zenith Tech</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Consumer Goods</span>
+            </div>
+
+            <!-- Company 12 (Inspired by TSMC) -->
+            <div
+                class="group relative flex flex-col items-center justify-center bg-white p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <div
+                    class="h-16 w-full flex items-center justify-center relative mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute w-11 h-11 border border-black/20 rounded-full"
+                        style="background-image: linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px); background-size: 3px 3px;">
+                    </div>
+                    <span class="relative font-serif font-black text-[#e11a22] text-xl tracking-tighter"
+                        style="text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;">synapse</span>
+                </div>
+                <span class="text-sm font-bold text-secondary text-center">Synapse AI</span>
+                <span class="text-xs text-secondary/50 font-medium mt-1">Manufacturing</span>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-20 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-primary opacity-80">
+                <span class="material-symbols-outlined text-xl">JobMatrix</span>
+                <span class="text-sm font-bold text-secondary">CareerFlow</span>
+            </div>
+            <p class="text-sm text-secondary/50 font-medium">© 2026 CareerFlow Inc. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

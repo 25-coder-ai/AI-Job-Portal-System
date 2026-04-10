@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | CareerFlow</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#0f172a',
+                        accent: '#38bdf8',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes gradient {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(-45deg, #2563eb, #38bdf8, #1e3a8a, #2563eb);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body class="selection:bg-primary selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="sticky top-0 w-full z-50 px-6 py-4 bg-[#f8fafc]/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-2xl font-extrabold">JobMatrix</span>
+                <span class="text-xl font-800 tracking-tighter text-secondary">CareerFlow</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-secondary/70">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="posting.html" class="hover:text-primary transition-colors">Find Jobs</a>
+                <a href="companies.html" class="hover:text-primary transition-colors">Companies</a>
+                <a href="resources.html" class="text-primary transition-colors font-bold">Resources</a>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <a href="login_page.html"
+                    class="text-sm font-bold text-secondary hover:text-primary transition-colors hidden sm:block">Login</a>
+                <a href="login_page.html"
+                    class="bg-primary text-white px-5 py-2 rounded-xl font-bold shadow-lg shadow-primary/30 hover:bg-blue-700 transition-all hover:-translate-y-0.5">Sign
+                    Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 w-full flex-grow mt-8 relative">
+        <!-- Abstract Shapes -->
+        <div class="absolute top-0 -left-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px] animate-float -z-10"></div>
+        <div class="absolute bottom-40 -right-20 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] animate-float -z-10"
+            style="animation-delay: -3s"></div>
+
+        <div class="text-center md:text-left mb-20 space-y-4">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-primary/10 text-primary text-xs font-bold tracking-widest uppercase mb-4">
+                <i class="bi bi-stars"></i> Unlock Your Potential
+            </div>
+            <h1 class="text-5xl md:text-7xl font-900 tracking-tight text-secondary leading-[1.1]">Career <span
+                    class="text-primary italic">Resources</span></h1>
+            <p class="text-xl text-secondary/60 max-w-2xl font-medium leading-relaxed">Everything you need to accelerate
+                your professional journey, from resume building to interview mastery.</p>
+        </div>
+
+        <!-- Resources Grid -->
+        <div class="grid md:grid-cols-3 gap-8 mb-24">
+            <!-- Resource 1 -->
+            <div
+                class="group bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:border-primary/20 transition-all duration-500 hover:-translate-y-2">
+                <div
+                    class="w-16 h-16 rounded-[1.25rem] bg-blue-100 flex items-center justify-center text-primary mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                    <i class="bi bi-file-earmark-person text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-800 text-secondary mb-4">Resume Builder</h3>
+                <p class="text-secondary/60 mb-8 leading-relaxed font-medium">Create a professional, ATS-friendly resume
+                    in minutes with our intelligent editor.</p>
+                <a href="#"
+                    class="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all">Start
+                    Building <i class="bi bi-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></a>
+            </div>
+
+            <!-- Resource 2 -->
+            <div
+                class="group bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:border-accent/20 transition-all duration-500 hover:-translate-y-2">
+                <div
+                    class="w-16 h-16 rounded-[1.25rem] bg-sky-100 flex items-center justify-center text-accent mb-8 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                    <i class="bi bi-chat-left-dots text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-800 text-secondary mb-4">Interview Guide</h3>
+                <p class="text-secondary/60 mb-8 leading-relaxed font-medium">Master the most common interview questions
+                    and learn how to present your best self.</p>
+                <a href="#" class="inline-flex items-center font-bold text-accent group-hover:gap-3 transition-all">Read
+                    Guide <i class="bi bi-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></a>
+            </div>
+
+            <!-- Resource 3 -->
+            <div
+                class="group bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:border-indigo-200/50 transition-all duration-500 hover:-translate-y-2">
+                <div
+                    class="w-16 h-16 rounded-[1.25rem] bg-indigo-50 flex items-center justify-center text-indigo-600 mb-8 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                    <i class="bi bi-lightbulb text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-800 text-secondary mb-4">Skill Up</h3>
+                <p class="text-secondary/60 mb-8 leading-relaxed font-medium">Discover top courses and certifications
+                    tailored to your desired career path.</p>
+                <a href="#"
+                    class="inline-flex items-center font-bold text-indigo-600 group-hover:gap-3 transition-all">Explore
+                    Skills <i class="bi bi-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></a>
+            </div>
+        </div>
+
+        <!-- Blog/Article Section -->
+        <section class="mb-32">
+            <div class="flex items-center justify-between mb-12">
+                <h2 class="text-3xl md:text-4xl font-900 text-secondary tracking-tight">Latest from the Blog</h2>
+                <a href="#" class="text-primary font-bold hover:underline mb-1 flex items-center gap-2">View all <i
+                        class="bi bi-arrow-up-right"></i></a>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <article
+                    class="flex flex-col sm:flex-row gap-8 items-center bg-white p-8 rounded-[2.5rem] border border-slate-100 hover:shadow-xl transition-all group">
+                    <div
+                        class="w-full sm:w-48 h-48 rounded-[2rem] overflow-hidden flex-shrink-0 group-hover:scale-95 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=400&q=80"
+                            alt="Article" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-primary text-xs font-bold uppercase tracking-widest">
+                            <i class="bi bi-tag-fill"></i> Hiring Trends
+                        </div>
+                        <h4
+                            class="text-2xl font-800 text-secondary leading-tight group-hover:text-primary transition-colors">
+                            Remote Work in 2026: What Companies Expect</h4>
+                        <p class="text-secondary/60 line-clamp-2 font-medium">Learn about the shifting landscape of
+                            remote opportunities and how to stand out...</p>
+                        <div class="pt-2 text-xs font-bold text-secondary/40 flex items-center gap-4">
+                            <span>5 min read</span>
+                            <span class="w-1 h-1 bg-slate-200 rounded-full"></span>
+                            <span>Oct 24, 2026</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                    class="flex flex-col sm:flex-row gap-8 items-center bg-white p-8 rounded-[2.5rem] border border-slate-100 hover:shadow-xl transition-all group">
+                    <div
+                        class="w-full sm:w-48 h-48 rounded-[2rem] overflow-hidden flex-shrink-0 group-hover:scale-95 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=400&q=80"
+                            alt="Article" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-accent text-xs font-bold uppercase tracking-widest">
+                            <i class="bi bi-cash-stack"></i> Negotiation
+                        </div>
+                        <h4
+                            class="text-2xl font-800 text-secondary leading-tight group-hover:text-primary transition-colors">
+                            The Art of Salary Negotiation: A Step-by-Step Guide</h4>
+                        <p class="text-secondary/60 line-clamp-2 font-medium">Don't leave money on the table. Discover
+                            proven strategies for your next offer...</p>
+                        <div class="pt-2 text-xs font-bold text-secondary/40 flex items-center gap-4">
+                            <span>8 min read</span>
+                            <span class="w-1 h-1 bg-slate-200 rounded-full"></span>
+                            <span>Oct 22, 2026</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="space-y-4 text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2 text-primary">
+                    <span class="material-symbols-outlined text-3xl font-extrabold text-accent">JobMatrix</span>
+                    <span class="text-2xl font-800 tracking-tighter text-white">CareerFlow</span>
+                </div>
+                <p class="text-white/50 max-w-xs text-sm font-medium">Building the future of professional connections.
+                    Join the revolution today.</p>
+            </div>
+
+            <div class="flex gap-8 text-sm font-bold text-white/70">
+                <a href="#" class="hover:text-accent transition-colors">Twitter</a>
+                <a href="#" class="hover:text-accent transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-accent transition-colors">Instagram</a>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/10 text-center text-white/30 text-xs font-medium">
+            © 2026 CareerFlow Inc. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>
+</body>
+
+</html>
