@@ -322,13 +322,21 @@
                 const role = document.querySelector('input[name="role"]:checked').value;
                 const name = nameInput.value;
 
+                // Disable button and show loading state
+                // const originalBtnText = submitBtn.textContent;
+                // submitBtn.disabled = true;
+                //submitBtn.textContent = isLoginMode ? "Signing In..." : "Signing Up...";
+                // submitBtn.style.opacity = "0.7";
+                // submitBtn.style.cursor = "not-allowed";
+
                 const endpoint = isLoginMode ? "/login" : "/register";
                 const payload = isLoginMode
                     ? { email, password, role }
                     : { name, email, password, role };
 
+                let response;
                 try {
-                    const response = await fetch(`http://localhost:5000${endpoint}`, {
+                    response = await fetch(`http://localhost:5000${endpoint}`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(payload)
@@ -337,7 +345,9 @@
                     const result = await response.json();
 
                     if (response.ok) {
-                        alert(result.message);
+                        if (!isLoginMode || (isLoginMode && role !== "seeker")) {
+                            alert(result.message);
+                        }
 
                         if (isLoginMode) {
                             localStorage.setItem('user', JSON.stringify(result.user));
@@ -354,6 +364,17 @@
                 } catch (err) {
                     console.error(err);
                     alert("Server error");
+                } finally {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalBtnText;
+                    submitBtn.style.opacity = "1";
+                    submitBtn.style.cursor = "pointer";
+
+                    // If it was a successful registration, ensure text is correct
+                    if (!isLoginMode && response && response.ok) {
+                        updateSubmitButtonText();
+                    }
                 }
             });
 
