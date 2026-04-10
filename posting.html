@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Post a New Job | AI Job Portal</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Post a New Job | AI Job Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -21,230 +28,419 @@
                     fontFamily: {
                         "display": ["Inter", "sans-serif"]
                     },
-                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
                 },
             },
         }
     </script>
-<style>
-        body { font-family: 'Inter', sans-serif; }
-        .form-input:focus { border-color: #0a66c2; ring-color: #0a66c2; }
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus {
+            border-color: #0a66c2;
+            ring-color: #0a66c2;
+        }
     </style>
 </head>
+
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
-<div class="flex min-h-screen">
-<!-- Sidebar Navigation -->
-<aside class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full">
-<div class="p-6 flex items-center gap-3">
-<div class="size-10 rounded-lg bg-primary flex items-center justify-center text-white">
-<span class="material-symbols-outlined">auto_awesome</span>
-</div>
-<div>
-<h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">AI Portal</h1>
-<p class="text-slate-500 dark:text-slate-400 text-xs">Recruiter Admin</p>
-</div>
-</div>
-<nav class="flex-1 px-4 space-y-1 mt-4">
-<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
-<span class="material-symbols-outlined text-[22px]">dashboard</span>
-<span class="text-sm font-medium">Dashboard</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
-<span class="material-symbols-outlined text-[22px]">work</span>
-<span class="text-sm font-medium">My Jobs</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg" href="#">
-<span class="material-symbols-outlined text-[22px] fill-1">add_circle</span>
-<span class="text-sm font-semibold">Post Job</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
-<span class="material-symbols-outlined text-[22px]">group</span>
-<span class="text-sm font-medium">Candidates</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
-<span class="material-symbols-outlined text-[22px]">analytics</span>
-<span class="text-sm font-medium">AI Matching</span>
-</a>
-</nav>
-<div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
-<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
-<span class="material-symbols-outlined text-[22px]">settings</span>
-<span class="text-sm font-medium">Settings</span>
-</a>
-<div class="mt-4 p-3 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-center gap-3">
-<div class="size-8 rounded-full bg-slate-300 dark:bg-slate-700 overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="User profile avatar of a recruiter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Fjzm_B8TcKo6OBhCUCGUdVzp3-wXBSSq-dkLk670tQygrYyEAPlhH93Zri8OnfnxLgUI50IQsJ-78oYyzkurgFD3vvT0kWWJXlz45lECepzoHhvPPlyFcffWfDRmu7tK_waoYNkL6eVajYFCYpWF8vpc2BIY708N26Jq9Xs_bg9PyfyaaOpyMvfIaRaV9VIS2F40pFBcZ6vP4WEKnjRqfC7aA3a-4P0QS363jBG_mPKrBiCy3qUXdOa5owfcCRYMkzP26UiNW543"/>
-</div>
-<div class="flex-1 min-w-0">
-<p class="text-xs font-semibold truncate">Alex Rivera</p>
-<p class="text-[10px] text-slate-500 truncate">Pro Plan</p>
-</div>
-<span class="material-symbols-outlined text-slate-400 text-sm">unfold_more</span>
-</div>
-</div>
-</aside>
-<!-- Main Content -->
-<main class="flex-1 ml-72">
-<!-- Header -->
-<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-10">
-<div class="flex items-center gap-2 text-sm">
-<span class="text-slate-400">Jobs</span>
-<span class="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
-<span class="font-medium text-slate-900 dark:text-white">Post a New Job</span>
-</div>
-<div class="flex items-center gap-4">
-<button class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors">Save Draft</button>
-<button class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-bold shadow-sm shadow-primary/20 hover:bg-primary/90 transition-colors">Publish Job</button>
-</div>
-</header>
-<div class="max-w-4xl mx-auto py-10 px-8">
-<div class="mb-10">
-<h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Create a Job Posting</h1>
-<p class="text-slate-500 dark:text-slate-400 mt-2">Find the world's best AI talent with our precision matching engine.</p>
-</div>
-<form class="space-y-12">
-<!-- Section 1: Basic Info -->
-<section>
-<div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-<span class="material-symbols-outlined text-primary">info</span>
-<h2 class="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="col-span-2">
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Job Title</label>
-<input class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" placeholder="e.g. Senior Machine Learning Engineer" type="text"/>
-</div>
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Company Name</label>
-<input class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" placeholder="Your Company Name" type="text"/>
-</div>
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Job Location</label>
-<div class="relative">
-<input class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-10 pr-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" placeholder="City, Country or Remote" type="text"/>
-<span class="material-symbols-outlined absolute left-3 top-3 text-slate-400 text-xl">location_on</span>
-</div>
-</div>
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Employment Type</label>
-<select class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none appearance-none">
-<option>Full time</option>
-<option>Part time</option>
-<option>Internship</option>
-<option>Contract</option>
-</select>
-</div>
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Experience Level</label>
-<select class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none appearance-none">
-<option>Entry Level</option>
-<option>Mid Level</option>
-<option>Senior Level</option>
-<option>Lead / Manager</option>
-<option>Director / Executive</option>
-</select>
-</div>
-<div class="col-span-2">
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Salary Range</label>
-<div class="flex items-center gap-4">
-<div class="relative flex-1">
-<span class="absolute left-4 top-3 text-slate-400">$</span>
-<input class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-8 pr-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" placeholder="Min" type="text"/>
-</div>
-<span class="text-slate-400">to</span>
-<div class="relative flex-1">
-<span class="absolute left-4 top-3 text-slate-400">$</span>
-<input class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-8 pr-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" placeholder="Max" type="text"/>
-</div>
-<select class="w-32 h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none">
-<option>USD / yr</option>
-<option>EUR / yr</option>
-<option>GBP / yr</option>
-</select>
-</div>
-</div>
-</div>
-</section>
-<!-- Section 2: Detailed Info -->
-<section>
-<div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-<span class="material-symbols-outlined text-primary">description</span>
-<h2 class="text-xl font-bold text-slate-900 dark:text-white">Job Details</h2>
-</div>
-<div class="space-y-6">
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Required Skills</label>
-<div class="min-h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 flex flex-wrap gap-2 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
-<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
-                                    PyTorch <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
-</span>
-<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
-                                    Large Language Models <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
-</span>
-<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
-                                    NLP <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
-</span>
-<input class="flex-1 min-w-[120px] h-8 bg-transparent border-none focus:ring-0 text-sm p-0" placeholder="Add a skill..." type="text"/>
-</div>
-<p class="text-xs text-slate-500 mt-2">Type a skill and press enter</p>
-</div>
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Job Description</label>
-<div class="border border-slate-300 dark:border-slate-700 rounded-lg overflow-hidden">
-<div class="bg-slate-50 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 px-3 py-2 flex gap-4">
-<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary" type="button">format_bold</button>
-<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary" type="button">format_italic</button>
-<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary" type="button">format_list_bulleted</button>
-<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary" type="button">link</button>
-</div>
-<textarea class="w-full bg-white dark:bg-slate-900 border-none focus:ring-0 px-4 py-3 resize-none" placeholder="Describe the role and company culture..." rows="6"></textarea>
-</div>
-</div>
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Key Responsibilities</label>
-<textarea class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none" placeholder="List the primary tasks for this position..." rows="4"></textarea>
-</div>
-<div>
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Preferred Qualifications</label>
-<textarea class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none" placeholder="What extra skills would be a plus?" rows="4"></textarea>
-</div>
-</div>
-</section>
-<!-- Section 3: Branding -->
-<section>
-<div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-<span class="material-symbols-outlined text-primary">upload_file</span>
-<h2 class="text-xl font-bold text-slate-900 dark:text-white">Company Branding</h2>
-</div>
-<div class="space-y-4">
-<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Company Logo</label>
-<div class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
-<div class="size-14 rounded-full bg-white dark:bg-slate-700 flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
-<span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
-</div>
-<p class="text-sm font-bold text-slate-900 dark:text-white">Click to upload or drag and drop</p>
-<p class="text-xs text-slate-500 mt-1">PNG, JPG or SVG (max. 2MB)</p>
-</div>
-</div>
-</section>
-<!-- Actions -->
-<div class="pt-8 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-4">
-<button class="px-6 py-3 border border-slate-300 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button">Discard</button>
-<button class="px-10 py-3 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all transform active:scale-95" type="submit">Publish Job Posting</button>
-</div>
-</form>
-</div>
-<!-- Footer -->
-<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 px-8 mt-12">
-<div class="max-w-4xl mx-auto flex items-center justify-between text-slate-500 text-xs">
-<p>© 2024 AI Job Portal Inc. All rights reserved.</p>
-<div class="flex gap-6">
-<a class="hover:text-primary" href="#">Terms of Service</a>
-<a class="hover:text-primary" href="#">Privacy Policy</a>
-<a class="hover:text-primary" href="#">Help Center</a>
-</div>
-</div>
-</footer>
-</main>
-</div>
-</body></html>
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full">
+            <div class="p-6 flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-primary flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">auto_awesome</span>
+                </div>
+                <div>
+                    <h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">AI Portal</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs">Recruiter Admin</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 space-y-1 mt-4">
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">dashboard</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">work</span>
+                    <span class="text-sm font-medium">My Jobs</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg" href="#">
+                    <span class="material-symbols-outlined text-[22px] fill-1">add_circle</span>
+                    <span class="text-sm font-semibold">Post Job</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">group</span>
+                    <span class="text-sm font-medium">Candidates</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">analytics</span>
+                    <span class="text-sm font-medium">AI Matching</span>
+                </a>
+            </nav>
+            <div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">settings</span>
+                    <span class="text-sm font-medium">Settings</span>
+                </a>
+                <div class="mt-4 p-3 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-center gap-3">
+                    <div class="size-8 rounded-full bg-slate-300 dark:bg-slate-700 overflow-hidden">
+                        <img class="w-full h-full object-cover" data-alt="User profile avatar of a recruiter"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Fjzm_B8TcKo6OBhCUCGUdVzp3-wXBSSq-dkLk670tQygrYyEAPlhH93Zri8OnfnxLgUI50IQsJ-78oYyzkurgFD3vvT0kWWJXlz45lECepzoHhvPPlyFcffWfDRmu7tK_waoYNkL6eVajYFCYpWF8vpc2BIY708N26Jq9Xs_bg9PyfyaaOpyMvfIaRaV9VIS2F40pFBcZ6vP4WEKnjRqfC7aA3a-4P0QS363jBG_mPKrBiCy3qUXdOa5owfcCRYMkzP26UiNW543" />
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold truncate">Alex Rivera</p>
+                        <p class="text-[10px] text-slate-500 truncate">Pro Plan</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-400 text-sm">unfold_more</span>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 ml-72">
+            <!-- Header -->
+            <header
+                class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-10">
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="text-slate-400">Jobs</span>
+                    <span class="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
+                    <span class="font-medium text-slate-900 dark:text-white">Post a New Job</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors">Save
+                        Draft</button>
+                    <button
+                        class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-bold shadow-sm shadow-primary/20 hover:bg-primary/90 transition-colors">Publish
+                        Job</button>
+                </div>
+            </header>
+            <div class="max-w-4xl mx-auto py-10 px-8">
+                <div class="mb-10">
+                    <h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Create a Job Posting
+                    </h1>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2">Find the world's best AI talent with our
+                        precision matching engine.</p>
+                </div>
+                <form class="space-y-12">
+                    <!-- Section 1: Basic Info -->
+                    <section>
+                        <div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+                            <span class="material-symbols-outlined text-primary">info</span>
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="col-span-2">
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Job
+                                    Title</label>
+                                <input
+                                    class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
+                                    placeholder="e.g. Senior Machine Learning Engineer" type="text" />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Company
+                                    Name</label>
+                                <input
+                                    class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                                    placeholder="Your Company Name" type="text" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Job
+                                    Location</label>
+                                <div class="relative">
+                                    <input
+                                        class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-10 pr-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                                        placeholder="City, Country or Remote" type="text" />
+                                    <span
+                                        class="material-symbols-outlined absolute left-3 top-3 text-slate-400 text-xl">location_on</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Employment
+                                    Type</label>
+                                <select
+                                    class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none appearance-none">
+                                    <option>Full time</option>
+                                    <option>Part time</option>
+                                    <option>Internship</option>
+                                    <option>Contract</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Experience
+                                    Level</label>
+                                <select
+                                    class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none appearance-none">
+                                    <option>Entry Level</option>
+                                    <option>Mid Level</option>
+                                    <option>Senior Level</option>
+                                    <option>Lead / Manager</option>
+                                    <option>Director / Executive</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2">
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Salary
+                                    Range</label>
+                                <div class="flex items-center gap-4">
+                                    <div class="relative flex-1">
+                                        <span class="absolute left-4 top-3 text-slate-400">₹</span>
+                                        <input
+                                            class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-8 pr-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                                            placeholder="Min" type="text" />
+                                    </div>
+                                    <span class="text-slate-400">to</span>
+                                    <div class="relative flex-1">
+                                        <span class="absolute left-4 top-3 text-slate-400">₹</span>
+                                        <input
+                                            class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-8 pr-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                                            placeholder="Max" type="text" />
+                                    </div>
+                                    <select
+                                        class="w-32 h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none">
+                                        <option>INR / yr</option>
+                                        <option>USD / yr</option>
+                                        <option>EUR / yr</option>
+                                        <option>GBP / yr</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Section 2: Detailed Info -->
+                    <section>
+                        <div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+                            <span class="material-symbols-outlined text-primary">description</span>
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Job Details</h2>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Required
+                                    Skills</label>
+                                <div id="required-skills-chips"
+                                    class="min-h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 flex flex-wrap gap-2 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        PyTorch <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        Large Language Models <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        NLP <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <input id="required-skills-input"
+                                        class="flex-1 min-w-[120px] h-8 bg-transparent border-none focus:ring-0 text-sm p-0"
+                                        placeholder="Add a skill..." type="text" />
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2">Type a skill and press enter</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Job
+                                    Description</label>
+                                <div class="border border-slate-300 dark:border-slate-700 rounded-lg overflow-hidden">
+                                    <div
+                                        class="bg-slate-50 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 px-3 py-2 flex gap-4">
+                                        <button
+                                            class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary"
+                                            type="button">format_bold</button>
+                                        <button
+                                            class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary"
+                                            type="button">format_italic</button>
+                                        <button
+                                            class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary"
+                                            type="button">format_list_bulleted</button>
+                                        <button
+                                            class="material-symbols-outlined text-slate-600 dark:text-slate-400 hover:text-primary"
+                                            type="button">link</button>
+                                    </div>
+                                    <textarea
+                                        class="w-full bg-white dark:bg-slate-900 border-none focus:ring-0 px-4 py-3 resize-none"
+                                        placeholder="Describe the role and company culture..." rows="6"></textarea>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Key
+                                    Responsibilities</label>
+                                <div id="responsibilities-list" class="space-y-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="material-symbols-outlined text-primary text-[10px] flex-shrink-0">fiber_manual_record</span>
+                                        <input type="text" class="flex-1 h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="Primary responsibility (Mandatory)" required>
+                                    </div>
+                                </div>
+                                <button type="button" id="add-responsibility-btn" class="mt-4 flex items-center gap-2 text-primary hover:text-primary/90 font-bold text-sm transition-all group">
+                                    <span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">add_circle</span>
+                                    <span>Add Responsibility</span>
+                                </button>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Preferred
+                                    Qualifications</label>
+                                <div id="preferred-qualifications-chips"
+                                    class="min-h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 flex flex-wrap gap-2 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        B.Tech <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        M.Tech <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        Bsc <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        Msc <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        Master's <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip">
+                                        PHD <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>
+                                    </span>
+                                    <input id="preferred-qualifications-input"
+                                        class="flex-1 min-w-[120px] h-8 bg-transparent border-none focus:ring-0 text-sm p-0"
+                                        placeholder="Add a qualification..." type="text" />
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2">Type a qualification and press enter</p>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Section 3: Branding -->
+                    <section>
+                        <div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+                            <span class="material-symbols-outlined text-primary">upload_file</span>
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Company Branding</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Company
+                                Logo</label>
+                            <div
+                                class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
+                                <div
+                                    class="size-14 rounded-full bg-white dark:bg-slate-700 flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+                                </div>
+                                <p class="text-sm font-bold text-slate-900 dark:text-white">Click to upload or drag and
+                                    drop</p>
+                                <p class="text-xs text-slate-500 mt-1">PNG, JPG or SVG (max. 2MB)</p>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Actions -->
+                    <div class="pt-8 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-4">
+                        <button
+                            class="px-6 py-3 border border-slate-300 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                            type="button">Discard</button>
+                        <button
+                            class="px-10 py-3 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all transform active:scale-95"
+                            type="submit">Publish Job Posting</button>
+                    </div>
+                </form>
+            </div>
+            <!-- Footer -->
+            <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 px-8 mt-12">
+                <div class="max-w-4xl mx-auto flex items-center justify-between text-slate-500 text-xs">
+                    <p>© 2024 AI Job Portal Inc. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a class="hover:text-primary" href="#">Terms of Service</a>
+                        <a class="hover:text-primary" href="#">Privacy Policy</a>
+                        <a class="hover:text-primary" href="#">Help Center</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Responsibilities List Logic ---
+            const list = document.getElementById('responsibilities-list');
+            const btn = document.getElementById('add-responsibility-btn');
+
+            if (btn && list) {
+                btn.addEventListener('click', () => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center gap-3 animate-in fade-in slide-in-from-left-2 duration-300';
+                    row.innerHTML = `
+                        <span class="material-symbols-outlined text-primary text-[10px] flex-shrink-0">fiber_manual_record</span>
+                        <input type="text" class="flex-1 h-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="Additional responsibility">
+                        <button type="button" class="remove-responsibility text-slate-400 hover:text-red-500 transition-colors p-1">
+                            <span class="material-symbols-outlined text-xl">close</span>
+                        </button>
+                    `;
+                    list.appendChild(row);
+                });
+
+                list.addEventListener('click', (e) => {
+                    const removeBtn = e.target.closest('.remove-responsibility');
+                    if (removeBtn) {
+                        const row = removeBtn.closest('.flex');
+                        if (row) {
+                            row.classList.add('fade-out', 'slide-out-to-left-2', 'duration-200');
+                            setTimeout(() => row.remove(), 200);
+                        }
+                    }
+                });
+            }
+
+            // --- Chips List Logic (Skills & Qualifications) ---
+            function setupChipSystem(inputId, containerId) {
+                const input = document.getElementById(inputId);
+                const container = document.getElementById(containerId);
+
+                if (!input || !container) return;
+
+                // Handle adding chips
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const value = input.value.trim();
+                        if (value) {
+                            addChip(value, container, input);
+                            input.value = '';
+                        }
+                    }
+                });
+
+                // Handle removing chips (Event Delegation)
+                container.addEventListener('click', (e) => {
+                    const removeBtn = e.target.closest('.remove-chip');
+                    if (removeBtn) {
+                        // The chip is the parent span of the remove button
+                        const chip = removeBtn.closest('.rounded-full');
+                        if (chip) {
+                            chip.style.transform = 'scale(0.95)';
+                            chip.style.opacity = '0';
+                            chip.style.transition = 'all 0.2s ease';
+                            setTimeout(() => chip.remove(), 200);
+                        }
+                    }
+                });
+            }
+
+            function addChip(text, container, inputEl) {
+                const span = document.createElement('span');
+                span.className = 'bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 group chip animate-in zoom-in-95 duration-200';
+                span.innerHTML = `${text} <span class="material-symbols-outlined text-[14px] cursor-pointer remove-chip opacity-60 hover:opacity-100 transition-opacity">close</span>`;
+                // Insert before the input field
+                container.insertBefore(span, inputEl);
+            }
+
+            // Initialize both systems
+            setupChipSystem('required-skills-input', 'required-skills-chips');
+            setupChipSystem('preferred-qualifications-input', 'preferred-qualifications-chips');
+        });
+    </script>
+</body>
+
+</html>
