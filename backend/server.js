@@ -201,6 +201,97 @@ app.post("/login", async (req, res) => {
 
 // ================= JOBS =================
 
+app.post("/api/jobs/post", upload.single('company_logo'), async (req, res) => {
+  console.log("🚀 POST JOB ROUTE HIT");
+  const { 
+    title, company, location, type, level, 
+    salary_min, salary_max, salary_currency,
+    skills, responsibilities, qualifications, 
+    description 
+  } = req.body;
+  const file = req.file;
+
+  try {
+    let logoUrl = null;
+
+    if (file) {
+      // Validate file type
+      const allowedTypes = ['image/png', 'image/jpeg', 'image/svg+xml'];
+      if (!allowedTypes.includes(file.mimetype)) {
+        return res.status(400).json({ message: "Only PNG, JPG or SVG allowed for logo" });
+      }
+
+      const fileName = `logo_${Date.now()}_${file.originalname.replace(/\s+/g, '_')}`;
+
+      const { data: uploadData, error: uploadError } = await supabase.storage
+        .from('Company Logo')
+        .upload(fileName, file.buffer, {
+          contentType: file.mimetype,
+          upsert: false
+        });
+
+      if (uploadError) {
+        console.error("Supabase upload error:", uploadError);
+        return res.status(500).json({ message: "Logo upload failed: " + uploadError.message });
+      }
+
+      const { data: urlData } = supabase.storage
+        .from('Company Logo')
+        .getPublicUrl(fileName);
+
+      logoUrl = urlData.publicUrl;
+      console.log("✅ Logo uploaded:", logoUrl);
+    }
+
+    // Parse array fields if they come as strings (common with FormData)
+    const skillsArray = typeof skills === 'string' ? JSON.parse(skills) : (skills || []);
+    const responsibilitiesArray = typeof responsibilities === 'string' ? JSON.parse(responsibilities) : (responsibilities || []);
+    const qualificationsArray = typeof qualifications === 'string' ? JSON.parse(qualifications) : (qualifications || []);
+
+    const result = await pool.query(
+      `INSERT INTO jobs (
+        title, company, company_logo_url, location, type, level, 
+        salary_min, salary_max, salary_currency, 
+        skills, responsibilities, qualifications, 
+        description
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *`,
+      [
+        title, company, logoUrl, location, type, level,
+        parseInt(salary_min) || 0, parseInt(salary_max) || 0, salary_currency || 'INR',
+        skillsArray, responsibilitiesArray, qualificationsArray,
+        description
+      ]
+    );
+
+    res.status(201).json({ message: "Job posted successfully", job: result.rows[0] });
+
+  } catch (err) {
+    console.error("Post Job Error:", err);
+    res.status(500).json({ message: "Error posting job", error: err.message });
+  }
+});
+
+app.get("/api/jobs", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT * FROM jobs ORDER BY posted_at DESC");
+    res.json(result.rows);
+  } catch (err) {
+    console.error("Fetch Jobs Error:", err);
+    res.status(500).json({ message: "Error fetching jobs" });
+  }
+});
+
+app.delete("/api/jobs/:id", async (req, res) => {
+  const { id } = req.params;
+  try {
+    await pool.query("DELETE FROM jobs WHERE id = $1", [id]);
+    res.json({ message: "Job deleted successfully" });
+  } catch (err) {
+    console.error("Delete Job Error:", err);
+    res.status(500).json({ message: "Error deleting job" });
+  }
+});
+
 app.post("/add-job", async (req, res) => {
   const { title, company, description } = req.body;
 

@@ -49,18 +49,22 @@ async function init() {
 
       -- ── Jobs ────────────────────────────────────────────────────────────────
       CREATE TABLE IF NOT EXISTS jobs (
-        id          SERIAL PRIMARY KEY,
-        title       VARCHAR(255) NOT NULL,
-        company     VARCHAR(255),
-        location    VARCHAR(255) DEFAULT 'Remote',
-        type        VARCHAR(50)  DEFAULT 'Full time',
-        level       VARCHAR(50)  DEFAULT 'Mid Level',
-        salary_min  INT          DEFAULT 0,
-        salary_max  INT          DEFAULT 0,
-        skills      TEXT[]       DEFAULT '{}',
-        roles       TEXT[]       DEFAULT '{}',
-        description TEXT         DEFAULT '',
-        posted_at   TIMESTAMPTZ  DEFAULT NOW()
+        id                SERIAL PRIMARY KEY,
+        title             VARCHAR(255) NOT NULL,
+        company           VARCHAR(255),
+        company_logo_url  VARCHAR(500),
+        location          VARCHAR(255) DEFAULT 'Remote',
+        type              VARCHAR(50)  DEFAULT 'Full time',
+        level             VARCHAR(50)  DEFAULT 'Mid Level',
+        salary_min        INT          DEFAULT 0,
+        salary_max        INT          DEFAULT 0,
+        salary_currency   VARCHAR(10)  DEFAULT 'INR',
+        skills            TEXT[]       DEFAULT '{}',
+        responsibilities  TEXT[]       DEFAULT '{}',
+        qualifications    TEXT[]       DEFAULT '{}',
+        roles             TEXT[]       DEFAULT '{}',
+        description       TEXT         DEFAULT '',
+        posted_at         TIMESTAMPTZ  DEFAULT NOW()
       );
 
       -- ── Skills (Optional tables for more complex matching) ─────────────────
